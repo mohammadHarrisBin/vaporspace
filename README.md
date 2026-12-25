@@ -1,56 +1,46 @@
-# VaporSpace 🌌
+# VaporSpace
 
-VaporSpace is an infinite spatial AI canvas for system architecture and instant UI blueprinting. It turns high-level prompts into 11 visual canvas nodes, including flowcharts, database ERDs, UI wireframes, tech stacks, and executable PRD prompts.
+![VaporSpace banner](docs/banner.png)
 
-Live Demo: [https://vaporspace.world](https://vaporspace.world)
+VaporSpace is an infinite spatial AI canvas for system design. Type a prompt and it builds canvas nodes for you: flowcharts, database ERDs, UI wireframes, landing pages, presentations and tech stacks. Pan, zoom and share a workspace so others can open and clone it.
 
----
+## Status
 
-## 🛠️ Built With & Nebius / NVIDIA Integration
+The public demo at vaporspace.world is offline right now (the host returns HTTP 402). Run the app locally with the steps below.
 
-VaporSpace relies on **Nebius AI Cloud** and **NVIDIA** models to power real-time spatial generation:
+## Screenshots
 
-- **Inference Engine:** Powered by **Nebius Token Factory** for low-latency API inference.
-- **AI Model:** **NVIDIA Nemotron / Llama 3.1 70B Instruct**, generating structured JSON schemas for flowcharts (Mermaid.js), database ERDs, tech stacks, and React wireframes.
-- **Why Nebius & NVIDIA:** Nebius Token Factory provides high-throughput, low time-to-first-token (TTFT) streaming, allowing spatial canvas nodes to render instantly without lagging the browser canvas state.
+![Home page](docs/screenshots/01-home.jpg)
 
----
+![Templates](docs/screenshots/02-templates.jpg)
 
-## 🚀 Setup & Local Development Instructions
+## Run locally
 
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
+You need Node.js 18 or newer.
 
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/mohammadHarrisBin/vaporspace.git
-cd vaporspace
-```
-
-2. Install dependencies:
 ```bash
 npm install
-```
-
-3. Set up environment variables:
-Create a `.env.local` file in the root directory:
-```env
-VITE_NEBIUS_API_KEY=your_nebius_token_factory_api_key
-VITE_NEBIUS_API_URL=https://api.tokenfactory.nebius.com/v1
-```
-
-4. Run the development server:
-```bash
 npm run dev
 ```
 
-5. Open http://localhost:5173 in your browser.
+Open http://localhost:5173.
 
----
+The app is built on Base44. Authentication, data storage and the AI functions run on the Base44 backend. To use the hosted backend, set these variables in `.env.local`:
 
-## 📜 License
+```env
+VITE_BASE44_APP_ID=your_app_id
+VITE_BASE44_APP_BASE_URL=https://your-app.base44.app
+VITE_BASE44_FUNCTIONS_VERSION=your_functions_version
+```
 
-This project is licensed under the [MIT License](LICENSE).
+Or run `base44 dev` to start a local backend.
+
+## Built with
+
+- React 18, Vite, Tailwind CSS, shadcn/ui and Framer Motion
+- Base44 SDK for auth, data and backend functions
+- Nebius Token Factory and NVIDIA models (Nemotron / Llama 3.1 70B Instruct) to generate structured JSON: Mermaid flowcharts, ERDs, tech stacks and React wireframes
+
+## License
+
+MIT
