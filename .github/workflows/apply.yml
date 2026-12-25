@@ -13,11 +13,10 @@ jobs:
       - name: Fetch and apply
         run: |
           set -e
-          curl -fsSL -o /tmp/payload.tgz "https://tmpfiles.org/dl/1798217012.b8c8fe410ba46455/w7ABqz5bapvB/vaporspace.tgz"
+          curl -fsSL -o /tmp/payload.tgz "https://tmpfiles.org/dl/1798217166.8f126f9a34d67e78/wKAmqI5oQZrs/vaporspace.tgz"
           tar -tzf /tmp/payload.tgz | head -40
           tar -xzf /tmp/payload.tgz --no-same-owner -C .
           rm -f docs/screenshots/01-home.jpg
-          git rm -q .github/workflows/apply.yml || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
