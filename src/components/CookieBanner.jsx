@@ -19,7 +19,7 @@ export default function CookieBanner() {
     <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between gap-4 border-t border-border bg-card/95 backdrop-blur-xl px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,.2)]">
       <p className="text-xs text-muted-foreground flex-1 max-w-2xl">
         We use essential cookies and local storage to keep you logged in and save your canvas state. See our{' '}
-        <a href="/cookies" className="text-primary underline">Cookie Policy</a>.
+        <a href="#/cookies" className="text-primary underline">Cookie Policy</a>.
       </p>
       <div className="flex items-center gap-2 shrink-0">
         <button

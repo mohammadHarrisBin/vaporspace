@@ -37,7 +37,7 @@ export default function Cookies() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-border">
-          <a href="/" className="text-sm text-primary hover:underline">← Back to VaporSpace</a>
+          <a href="#/" className="text-sm text-primary hover:underline">← Back to VaporSpace</a>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
+import { isLocalMode } from '@/lib/localBackend';
 
 const AuthContext = createContext();
 
@@ -18,6 +19,17 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const checkAppState = async () => {
+    // Local mode: single local user, no backend sign-in.
+    if (isLocalMode) {
+      const me = await base44.auth.me();
+      setUser(me);
+      setIsAuthenticated(true);
+      setAppPublicSettings({ id: 'local-vaporspace', public_settings: {} });
+      setAuthChecked(true);
+      setIsLoadingPublicSettings(false);
+      setIsLoadingAuth(false);
+      return;
+    }
     try {
       setIsLoadingPublicSettings(true);
       setAuthError(null);

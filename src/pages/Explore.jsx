@@ -56,7 +56,7 @@ export default function Explore() {
         await base44.entities.CanvasElements.bulkCreate(elementsData.map(el => ({ ...el, canvas_id: created.id })));
       }
       await base44.entities.SharedWorkspaces.update(ws.id, { fork_count: (ws.fork_count || 0) + 1 });
-      window.location.href = '/app';
+      window.location.hash = '#/app';
     } catch (e) {
       alert('Could not clone workspace: ' + (e.message || 'Unknown error'));
     } finally {

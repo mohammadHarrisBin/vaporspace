@@ -39,7 +39,7 @@ export default function Privacy() {
 
           <section>
             <h2 className="text-lg font-semibold text-foreground mb-2">5. Cookies</h2>
-            <p>We use essential cookies and local storage to keep you logged in and save your canvas state (zoom, pan position). See our <a href="/cookies" className="text-primary underline">Cookie Policy</a> for details.</p>
+            <p>We use essential cookies and local storage to keep you logged in and save your canvas state (zoom, pan position). See our <a href="#/cookies" className="text-primary underline">Cookie Policy</a> for details.</p>
           </section>
 
           <section>
@@ -49,7 +49,7 @@ export default function Privacy() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-border">
-          <a href="/" className="text-sm text-primary hover:underline">← Back to VaporSpace</a>
+          <a href="#/" className="text-sm text-primary hover:underline">← Back to VaporSpace</a>
         </div>
       </div>
     </div>

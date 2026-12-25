@@ -1,7 +1,11 @@
 import { base44 } from '@/api/base44Client';
+import { isLocalMode, localGenerate } from '@/lib/localBackend';
 
 export async function generateLiveContent(type, prompt) {
   const userPrompt = prompt || `a ${type.replace('_', ' ')} for a software project`;
+
+  // Local mode: generate prompt-aware content in the browser.
+  if (isLocalMode) return localGenerate(type, userPrompt);
 
   if (type === 'image') {
     const result = await base44.integrations.Core.GenerateImage({

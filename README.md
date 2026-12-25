@@ -2,44 +2,44 @@
 
 ![VaporSpace banner](docs/banner.png)
 
-VaporSpace is an infinite spatial AI canvas for system design. Type a prompt and it builds canvas nodes for you: flowcharts, database ERDs, UI wireframes, landing pages, presentations and tech stacks. Pan, zoom and share a workspace so others can open and clone it.
+An infinite spatial AI canvas for system design. Type a prompt and VaporSpace builds cards on the canvas: flowcharts, database ERDs, UI wireframes, landing pages, presentations, tech stacks, ad copy and pseudocode. Pan, zoom, rearrange, share a workspace and clone public ones from Explore.
 
-## Status
-
-The public demo at vaporspace.world is offline right now (the host returns HTTP 402). Run the app locally with the steps below.
+Live demo: https://mohammadharrisbin.github.io/vaporspace/
 
 ## Screenshots
 
-![Home page](docs/screenshots/01-home.jpg)
+![Canvas with a generated checkout flow and database schema](docs/screenshots/01-canvas.jpg)
 
-![Templates](docs/screenshots/02-templates.jpg)
+![Template gallery](docs/screenshots/02-templates.jpg)
+
+![Explore shared workspaces](docs/screenshots/03-explore.jpg)
+
+## What works without a server
+
+The app now runs fully in the browser. With no Base44 app id set, it starts on a built-in local backend:
+
+- One local user, no sign-in wall. Credits show 500.
+- Canvases and cards persist in `localStorage`.
+- The AI chat suggests cards for your prompt, and each generator makes prompt-aware content for its type: checkout prompts give a checkout flow, store prompts give an orders schema, and so on.
+- Explore comes pre-filled with four shared workspaces you can like and clone.
+- File attachments work (stored in the browser as data URLs), and images are generated as inline SVG.
+
+If you set the Base44 variables, the app uses the hosted Base44 backend instead. The local fallback is skipped in that case.
 
 ## Run locally
 
-You need Node.js 18 or newer.
+Needs Node.js 18 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173.
+Open http://localhost:5173. `npm run build` makes a static site in `dist/` (relative paths, hash routing), which is what the Pages workflow deploys.
 
-The app is built on Base44. Authentication, data storage and the AI functions run on the Base44 backend. To use the hosted backend, set these variables in `.env.local`:
+## Stack
 
-```env
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=https://your-app.base44.app
-VITE_BASE44_FUNCTIONS_VERSION=your_functions_version
-```
-
-Or run `base44 dev` to start a local backend.
-
-## Built with
-
-- React 18, Vite, Tailwind CSS, shadcn/ui and Framer Motion
-- Base44 SDK for auth, data and backend functions
-- Nebius Token Factory and NVIDIA models (Nemotron / Llama 3.1 70B Instruct) to generate structured JSON: Mermaid flowcharts, ERDs, tech stacks and React wireframes
+React 18, Vite, Tailwind CSS, shadcn/ui, Framer Motion, react-router. Content generation runs in the browser in local mode, or through Base44 functions when a Base44 app id is set.
 
 ## License
 

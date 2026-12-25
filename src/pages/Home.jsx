@@ -610,9 +610,9 @@ export default function Home() {
       {showOnboarding && <OnboardingTutorial onComplete={handleOnboardingComplete} />}
       <footer className="shrink-0 border-t border-border bg-background/95 px-4 py-2 flex items-center justify-center gap-4 text-[10px] font-mono text-muted-foreground">
         <span>© {new Date().getFullYear()} VaporSpace</span>
-        <a href="/privacy" className="hover:text-foreground transition-colors">Privacy</a>
-        <a href="/terms" className="hover:text-foreground transition-colors">Terms</a>
-        <a href="/cookies" className="hover:text-foreground transition-colors">Cookies</a>
+        <a href="#/privacy" className="hover:text-foreground transition-colors">Privacy</a>
+        <a href="#/terms" className="hover:text-foreground transition-colors">Terms</a>
+        <a href="#/cookies" className="hover:text-foreground transition-colors">Cookies</a>
         <ProductHuntBadge size="small" />
       </footer>
     </div>
